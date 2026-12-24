@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cxrove": {
+      "type": "http",
+      "url": "https://app.cxrove.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@cxrove/mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP v2) stdio-to-Streamable-HTTP bridge and remote connector for CXRove AI Voice Receptionists & Omnichannel Customer Support",
+  "license": "MIT",
+  "type": "module",
+  "mcpName": "io.github.amitcis-droid/cxrove-mcp",
+  "bin": {
+    "cxrove-mcp": "bin/cxrove-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cxrove",
+    "ai-voice",
+    "ai-receptionist",
+    "customer-support",
+    "contact-center",
+    "telephony"
+  ],
+  "homepage": "https://www.cxrove.com/developers/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amitcis-droid/cxrove-mcp.git"
+  }
+}

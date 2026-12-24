@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.amitcis-droid/cxrove-mcp",
+  "title": "CXRove AI Voice & Support",
+  "description": "Manage 24/7 AI voice receptionists, phone numbers, knowledge bases, campaigns, and call logs in CXRove.",
+  "websiteUrl": "https://www.cxrove.com/",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.cxrove.com/api/mcp"
+    }
+  ]
+}
