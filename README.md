@@ -4,6 +4,8 @@
 [![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP%20Marketplace-111827)](https://lobehub.com/mcp/amitcis-droid-cxrove-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.cxrove.app/cxrove/badges/score.svg)](https://glama.ai/mcp/connectors/com.cxrove.app/cxrove)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amitcis-droid-cxrove-mcp-cb909504/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amitcis-droid-cxrove-mcp-cb909504)
+
 Hosted **Streamable HTTP MCP v2** server for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
 
 Connect **Claude Desktop, Claude Code, Cursor, Codex, VS Code, ChatGPT, or Antigravity** directly to your CXRove workspace to manage voice agents, phone numbers, approved knowledge bases, call logs & transcripts, analytics, and authorized outbound follow-ups using the exact same role permissions and credit metering as the web app.
