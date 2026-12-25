@@ -1,12 +1,13 @@
 # CXRove MCP v2 Server
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.amitcis--droid%2Fcxrove--mcp-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=cxrove)
+[![Glama MCP Score](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp)
 [![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP%20Marketplace-111827)](https://lobehub.com/mcp/amitcis-droid-cxrove-mcp)
-[![Glama MCP Connector](https://glama.ai/mcp/connectors/com.cxrove.app/cxrove/badges/score.svg)](https://glama.ai/mcp/connectors/com.cxrove.app/cxrove)
 
-Hosted **Streamable HTTP MCP v2** server for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
+Hosted **Streamable HTTP MCP v2** server (protocol `2025-03-26`) for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
 
-Connect **Claude Desktop, Claude Code, Cursor, Codex, VS Code, ChatGPT, or Antigravity** directly to your CXRove workspace to manage voice agents, phone numbers, approved knowledge bases, call logs & transcripts, analytics, and authorized outbound follow-ups using the exact same role permissions and credit metering as the web app.
+Connect **Claude Desktop, Claude Code, ChatGPT, Cursor, Codex, VS Code, or Antigravity** directly to your CXRove workspace to inspect agents, calls, transcripts, knowledge, numbers, and billing — and run permission-scoped knowledge updates and compliant outbound actions — using the exact same RBAC scopes, tenant isolation, compliance guards, and credit metering as the web app.
 
 > **Live 24/7 Voice Demo:** Call **`+1 (865) 625-1606`** right now to test a live CXRove AI receptionist (ask about pricing, appointment scheduling, or interrupt mid-sentence).
 
@@ -15,13 +16,19 @@ Connect **Claude Desktop, Claude Code, Cursor, Codex, VS Code, ChatGPT, or Antig
 ## Hosted Endpoint & Authentication
 
 - **Streamable HTTP Endpoint:** `https://app.cxrove.com/api/mcp`
-- **OAuth 2.1 + PKCE Discovery:** Auto-discovered via `/.well-known/oauth-protected-resource` (supports browser sign-in via MCP **Authorize**)
-- **Workspace API Key:** Pass `Authorization: Bearer <your-api-key>` or `X-API-Key: <your-api-key>`
+- **OAuth 2.1 + PKCE Discovery (Recommended):** Auto-discovered via `https://app.cxrove.com/.well-known/oauth-protected-resource` with Dynamic Client Registration (`RFC 7591`) — click **Authorize** in compatible clients with zero manual key copying.
+- **Scoped API Key:** Create a key in [CXRove App → API Keys](https://app.cxrove.com/) and pass `Authorization: Bearer cxk_...` (note: use the `Authorization: Bearer` header; `X-API-Key` is not accepted).
 - **Official Registry ID:** `io.github.amitcis-droid/cxrove-mcp`
 
 ---
 
 ## Quick Setup by Client
+
+### Claude Code CLI
+
+```bash
+claude mcp add --transport http cxrove https://app.cxrove.com/api/mcp
+```
 
 ### Cursor / VS Code / Antigravity (`mcp.json`)
 
@@ -36,12 +43,6 @@ Connect **Claude Desktop, Claude Code, Cursor, Codex, VS Code, ChatGPT, or Antig
 }
 ```
 
-### Claude Code CLI
-
-```bash
-claude mcp add --transport http cxrove https://app.cxrove.com/api/mcp
-```
-
 ### Codex CLI (`~/.codex/config.toml`)
 
 ```toml
@@ -49,7 +50,7 @@ claude mcp add --transport http cxrove https://app.cxrove.com/api/mcp
 url = "https://app.cxrove.com/api/mcp"
 ```
 
-### API Key Header Example
+### Scoped API Key Example (Bearer Header)
 
 ```json
 {
@@ -67,21 +68,34 @@ url = "https://app.cxrove.com/api/mcp"
 
 ---
 
-## What Your AI Agent Can Do
+## Available Tools (MCP `2025-03-26` Annotations)
 
-- **Voice & Omnichannel Agents:** List, inspect, configure, draft, test, and publish 24/7 AI receptionists across voice, web chat, SMS, and email.
-- **Grounded Knowledge Library:** Add, update, and verify approved FAQ, URL, and document sources so agents answer strictly from approved facts.
-- **Call Logs, Recordings & Transcripts:** Query recent calls, read full transcripts, and monitor handoffs and resolution metrics.
-- **Phone Numbers & Routing:** Inspect provisioned local/international numbers, business hours (workspace timezone), and escalation rules.
-- **Compliance & Guardrails:** Respect Do-Not-Call (DNC) suppression lists, max call duration limits, and dual-channel call recording disclosures.
+Every tool ships standard MCP `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` metadata and is filtered automatically by the caller's scopes.
+
+| Tool | Scope | Access | Description |
+| --- | --- | --- | --- |
+| `list_agents` | `workspace:read` | Read-only | List AI voice and messaging agents configured in your workspace. |
+| `list_calls` | `workspace:read` | Read-only | List recent calls with duration, outcome, net credits, credits returned, and billing status. |
+| `get_call_detail` | `workspace:read` | Read-only | Read call details, credits, extracted fields, and available transcript for a `call_id`. |
+| `search_knowledge` | `workspace:read` | Read-only | Search approved Knowledge Base documents in your workspace. |
+| `list_phone_numbers` | `workspace:read` | Read-only | List active phone numbers provisioned in your workspace. |
+| `get_billing_summary` | `workspace:read` | Read-only | Check active Agent capacity, billing status, and available credit balance. |
+| `add_knowledge` | `knowledge:write` | Write | Add a plain-text FAQ or policy document to your Knowledge Base. |
+| `send_ai_email` | `channel:write` | External | Send an email (optionally AI-drafted from your Knowledge Base). Standard email credits apply. |
+| `send_sms` | `channel:write` | External | Send an outbound SMS with `consent_recorded: true`, DNC, and local calling-window checks. |
+| `place_outbound_call` | `call:execute` | External | Place an outbound AI voice call with `consent_recorded: true`, DNC, calling-hour, and slot checks. |
 
 ---
 
-## Links
+## Links & Docs
 
 - **Website:** https://www.cxrove.com/
+- **MCP Integration Guide:** https://www.cxrove.com/developers/integrations/
 - **Web App & API Keys:** https://app.cxrove.com/
+- **Privacy Policy:** https://www.cxrove.com/legal/privacy/
 - **AI Search Index:** https://www.cxrove.com/llms.txt · https://www.cxrove.com/llms-full.txt
+- **Glama Connector (Verified & Healthy):** https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp
+- **Glama Server Page:** https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp
 - **LobeHub Listing:** https://lobehub.com/mcp/amitcis-droid-cxrove-mcp
-- **Glama Connector:** https://glama.ai/mcp/connectors/com.cxrove.app/cxrove
+- **Support:** help@cxrove.com
 - **License:** MIT
