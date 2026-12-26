@@ -2,9 +2,9 @@
   "name": "cxrove",
   "displayName": "CXRove AI Voice & Omnichannel Support",
   "version": "1.0.0",
-  "description": "Connect your AI coding or operations assistant to CXRove to manage 24/7 AI voice receptionists, phone numbers, knowledge bases, outbound campaigns, call logs, transcripts, and webhooks over Streamable HTTP MCP v2.",
+  "description": "Connect your AI assistant to CXRove over Streamable HTTP MCP v2 (2025-03-26) to inspect agents, phone numbers, calls, transcripts, knowledge, and credit balances, add knowledge docs, send email/SMS, and place consent-recorded outbound calls.",
   "author": "Cyber Infrastructure LLC (CXRove)",
-  "homepage": "https://www.cxrove.com/",
+  "homepage": "https://www.cxrove.com/developers/integrations/",
   "license": "MIT",
   "mcpServers": "./mcp.json",
   "skills": [
