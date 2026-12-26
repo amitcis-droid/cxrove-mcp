@@ -17,7 +17,6 @@ export async function forwardJsonRpc({ url, token, apiKey, payload, sessionId, f
   const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "User-Agent": `cxrove-mcp/${VERSION}` };
   const bearer = (token || apiKey || "").trim();
   if (bearer) headers.Authorization = `Bearer ${bearer}`;
-  if ((apiKey || "").trim()) headers["X-API-Key"] = apiKey.trim();
   if (sessionId) headers["Mcp-Session-Id"] = sessionId;
   const response = await fetchImpl(url, { method: "POST", headers, body: JSON.stringify(payload) });
   const nextSessionId = response.headers.get("mcp-session-id") || sessionId || "";
