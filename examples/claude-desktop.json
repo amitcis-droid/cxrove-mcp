@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cxrove": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/cxrove-mcp/bin/cxrove-mcp.mjs"
+      ],
+      "env": {
+        "CXROVE_MCP_URL": "https://app.cxrove.com/api/mcp",
+        "CXROVE_API_KEY": "YOUR_CXROVE_API_KEY"
+      }
+    }
+  }
+}
