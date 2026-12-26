@@ -4,6 +4,7 @@
 [![Glama MCP Score](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp)
 [![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP%20Marketplace-111827)](https://lobehub.com/mcp/amitcis-droid-cxrove-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amitcis-droid-cxrove-mcp-cb909504/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amitcis-droid-cxrove-mcp-cb909504)
 
 Hosted **Streamable HTTP MCP v2** server (protocol `2025-03-26`) for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
 
