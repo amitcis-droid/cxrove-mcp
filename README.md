@@ -7,16 +7,17 @@
 
 Hosted **Streamable HTTP MCP v2** server (protocol `2025-03-26`) for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
 
-Connect **Claude Desktop, Claude Code, ChatGPT, Cursor, Codex, VS Code, or Antigravity** directly to your CXRove workspace to inspect agents, calls, transcripts, knowledge, numbers, and billing — and run permission-scoped knowledge updates and compliant outbound actions — using the exact same RBAC scopes, tenant isolation, compliance guards, and credit metering as the web app.
+Connect **Claude Desktop, Claude Code, ChatGPT, Cursor, Codex, VS Code, n8n, or Antigravity** directly to your CXRove workspace to inspect agents, calls, transcripts, knowledge, numbers, and billing — and run permission-scoped knowledge updates and compliant outbound actions — using the exact same RBAC scopes, account isolation, compliance guards, and credit metering as the web app.
 
 > **Live 24/7 Voice Demo:** Call **`+1 (865) 625-1606`** right now to test a live CXRove AI receptionist (ask about pricing, appointment scheduling, or interrupt mid-sentence).
 
 ---
 
-## Hosted Endpoint & Authentication
+## Hosted Endpoints & Authentication
 
 - **Streamable HTTP Endpoint:** `https://app.cxrove.com/api/mcp`
 - **OAuth 2.1 + PKCE Discovery (Recommended):** Auto-discovered via `https://app.cxrove.com/.well-known/oauth-protected-resource` with Dynamic Client Registration (`RFC 7591`) — click **Authorize** in compatible clients with zero manual key copying.
+- **A2A Agent Card (Agent2Agent Discovery):** `https://app.cxrove.com/.well-known/agent-card.json` (aliases: `https://app.cxrove.com/.well-known/agent.json`, `https://www.cxrove.com/.well-known/agent-card.json`, protocol version `0.2.5`).
 - **Scoped API Key:** Create a key in [CXRove App → API Keys](https://app.cxrove.com/) and pass `Authorization: Bearer cxk_...` (note: use the `Authorization: Bearer` header; `X-API-Key` is not accepted).
 - **Official Registry ID:** `io.github.amitcis-droid/cxrove-mcp`
 
@@ -66,6 +67,39 @@ url = "https://app.cxrove.com/api/mcp"
 }
 ```
 
+### Direct `curl` / n8n HTTP Request Examples
+
+Verify server metadata and permitted tools for your API key:
+
+```bash
+curl -sS https://app.cxrove.com/api/mcp \
+  -H "Authorization: Bearer YOUR_CXROVE_API_KEY"
+```
+
+Initialize an MCP session and list tools via JSON-RPC `POST`:
+
+```bash
+# Initialize
+curl -sS -X POST https://app.cxrove.com/api/mcp \
+  -H "Authorization: Bearer YOUR_CXROVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl-demo","version":"1.0.0"}}}'
+
+# List tools permitted by your scopes
+curl -sS -X POST https://app.cxrove.com/api/mcp \
+  -H "Authorization: Bearer YOUR_CXROVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+
+# Read billing & available credits
+curl -sS -X POST https://app.cxrove.com/api/mcp \
+  -H "Authorization: Bearer YOUR_CXROVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_billing_summary","arguments":{}}}'
+```
+
+In **n8n**, add an **HTTP Request** node with **Method:** `POST`, **URL:** `https://app.cxrove.com/api/mcp`, **Header Auth:** `Authorization: Bearer YOUR_CXROVE_API_KEY`, and **JSON Body:** any `tools/call` payload above.
+
 ---
 
 ## Available Tools (MCP `2025-03-26` Annotations)
@@ -87,10 +121,18 @@ Every tool ships standard MCP `title`, `readOnlyHint`, `destructiveHint`, `idemp
 
 ---
 
+## Pricing & Security
+
+- **Pricing:** Transparent **$499/month per concurrent Agent slot** including **500 pooled credits** per slot ([Pricing](https://www.cxrove.com/pricing/)).
+- **Compliance & Security:** **HIPAA-Ready** and **SOC 2-Aligned** controls with strict account isolation, DNC enforcement, calling-window checks, and explicit consent flags on outbound actions. Email `help@cxrove.com` for Enterprise HIPAA BAA inquiries.
+
+---
+
 ## Links & Docs
 
 - **Website:** https://www.cxrove.com/
 - **MCP Integration Guide:** https://www.cxrove.com/developers/integrations/
+- **A2A Agent Card (JSON):** https://app.cxrove.com/.well-known/agent-card.json
 - **Web App & API Keys:** https://app.cxrove.com/
 - **Privacy Policy:** https://www.cxrove.com/legal/privacy/
 - **AI Search Index:** https://www.cxrove.com/llms.txt · https://www.cxrove.com/llms-full.txt
