@@ -103,6 +103,14 @@ In **n8n**, add an **HTTP Request** node with **Method:** `POST`, **URL:** `http
 
 ---
 
+## Ready-to-Use Examples
+
+- [`examples/claude-desktop.json`](examples/claude-desktop.json) — Local stdio bridge config for Claude Desktop using `bin/cxrove-mcp.mjs` and `CXROVE_API_KEY`. (For zero-key OAuth 2.1 PKCE setup, add `https://app.cxrove.com/api/mcp` directly in **Settings -> Connectors**.)
+- [`examples/n8n-http-request.json`](examples/n8n-http-request.json) — Importable n8n workflow calling `get_billing_summary` over Streamable HTTP JSON-RPC.
+- [`examples/curl-mcp.sh`](examples/curl-mcp.sh) — Read-only Bash smoke test running `GET /api/mcp`, `initialize`, `tools/list`, and `get_billing_summary`.
+
+---
+
 ## Available Tools (MCP `2025-03-26` Annotations)
 
 Every tool ships standard MCP `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` metadata and is filtered automatically by the caller's scopes.
@@ -116,9 +124,9 @@ Every tool ships standard MCP `title`, `readOnlyHint`, `destructiveHint`, `idemp
 | `list_phone_numbers` | `workspace:read` | Read-only | List active phone numbers provisioned in your workspace. |
 | `get_billing_summary` | `workspace:read` | Read-only | Check active Agent capacity, billing status, and available credit balance. |
 | `add_knowledge` | `knowledge:write` | Write | Add a plain-text FAQ or policy document to your Knowledge Base. |
-| `send_ai_email` | `channel:write` | External | Send an email (optionally AI-drafted from your Knowledge Base). Standard email credits apply. |
-| `send_sms` | `channel:write` | External | Send an outbound SMS with `consent_recorded: true`, DNC, and local calling-window checks. |
-| `place_outbound_call` | `call:execute` | External | Place an outbound AI voice call with `consent_recorded: true`, DNC, calling-hour, and slot checks. |
+| `send_ai_email` | `channels:write` | External | Send an email (optionally AI-drafted from your Knowledge Base). Standard email credits apply. |
+| `send_sms` | `channels:write` | External | Send an outbound SMS with `consent_recorded: true`, DNC, and local calling-window checks. |
+| `place_outbound_call` | `calls:write` | External | Place an outbound AI voice call with `consent_recorded: true`, DNC, calling-hour, and slot checks. |
 
 ---
 
