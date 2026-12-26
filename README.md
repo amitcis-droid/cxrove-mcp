@@ -3,7 +3,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.amitcis--droid%2Fcxrove--mcp-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=cxrove)
 [![Glama MCP Score](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amitcis-droid/cxrove-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.amitcis-droid/cxrove-mcp)
-[![LobeHub MCP](https://img.shields.io/badge/LobeHub-MCP%20Marketplace-111827)](https://lobehub.com/mcp/amitcis-droid-cxrove-mcp)
+[![MCP Badge](https://lobehub.com/badge/mcp/amitcis-droid-cxrove-mcp)](https://lobehub.com/mcp/amitcis-droid-cxrove-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amitcis-droid-cxrove-mcp-cb909504/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amitcis-droid-cxrove-mcp-cb909504)
 
 Hosted **Streamable HTTP MCP v2** server (protocol `2025-03-26`) for **[CXRove](https://www.cxrove.com/)** — the 24/7 AI voice receptionist and omnichannel customer-service platform.
